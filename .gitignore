@@ -1,0 +1,106 @@
+# showring-pro .gitignore
+# last touched: sometime in 2024 when Renata pushed her whole home directory by accident
+# please for the love of god read this before committing
+
+# --- dependencies ---
+node_modules/
+.pnp
+.pnp.js
+vendor/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# --- build output ---
+dist/
+build/
+out/
+.next/
+.nuxt/
+*.egg-info/
+*.egg
+
+# --- secrets and credentials ---
+# TODO: move all of these to vault, blocked since forever, see JIRA-3341
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.json
+config.local.js
+credentials.yaml
+*.pem
+*.key
+*.p12
+
+# --- logs ---
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# --- editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# --- testing ---
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+*.cover
+
+# --- local dev stuff ---
+*.local
+.cache/
+tmp/
+temp/
+
+# --- database ---
+*.sqlite
+*.sqlite3
+*.db
+local_db_dump_*.sql
+# Renata's dump from november is still floating around somewhere, do NOT commit it
+
+# --- uploads / media (use S3 like a normal person, por favor) ---
+uploads/
+media/private/
+public/exports/
+
+# --- THE FILE ---
+# do not ask. do not open. do not even think about it.
+# Dmitri opened it in 2022 and his laptop fan never recovered
+# CR-2291 — "investigate tri_county_2019 data anomalies" — status: abandoned
+data/archive/tri_county_fair_2019_results_FINAL_v3_USE_THIS_ONE.csv
+data/archive/tri_county_fair_2019_results_FINAL_v3_USE_THIS_ONE_fixed.csv
+data/archive/tri_county_fair_2019_results_FINAL_v3_USE_THIS_ONE_fixed_REAL.csv
+# honestly just ignore everything in that folder
+data/archive/2019/
+
+# --- misc project-specific ---
+show_exports_local/
+judge_scorecards_draft/
+*.bak
+ribbon_layout_test_*.pdf
